@@ -24,6 +24,7 @@ user = root
 tests = [
 	'auto_destruct',
 	'cpuid_ioctl',
+	'cpuid_legacy_topology',
 	'cpuset_size',
 	'datarw_constraints',
 	'datarw_msrs',
@@ -42,7 +43,8 @@ tests = [
 	'npt_ops',
 	'pause_resume',
 	'self_destruct',
-	'vcpu_alloc'
+	'vcpu_alloc',
+	'vlapic_x2apic_state'
 	]
 
 [/opt/bhyve-tests/tests/kdev]
@@ -52,8 +54,10 @@ tests = [
 	'vhpet_freq',
 	'vlapic_freq',
 	'vlapic_freq_periodic',
+	'vlapic_intr_dest',
 	'vlapic_mmio_access',
 	'vlapic_msr_access',
+	'vlapic_x2apic_mode',
 	'vpmtmr_freq',
 	'vrtc_ops',
 	'wrmsr_tsc',
@@ -92,7 +96,8 @@ tests = [
 	'link_params',
 	'mac_addr',
 	'mac_filters',
-	'rx_delivery'
+	'rx_delivery',
+	'indir_straddle'
 	]
 
 # Tests of userspace mevent system, built from cmd/bhyve
