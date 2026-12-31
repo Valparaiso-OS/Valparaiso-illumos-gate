@@ -179,6 +179,7 @@ struct zilog {
 	lwb_t		*zl_last_lwb_opened; /* most recent lwb opened */
 	hrtime_t	zl_last_lwb_latency; /* zio latency of last lwb done */
 	uint64_t	zl_lr_seq;	/* on-disk log record sequence number */
+	uint64_t	zl_filled_lr_seq; /* last lr seq copied to an lwb */
 	uint64_t	zl_commit_lr_seq; /* last committed on-disk lr seq */
 	uint64_t	zl_lwb_error_txg; /* issue txg of last failed lwb */
 	uint64_t	zl_destroy_txg;	/* txg of last zil_destroy() */
@@ -187,6 +188,7 @@ struct zilog {
 	uint32_t	zl_suspend;	/* log suspend count */
 	kcondvar_t	zl_cv_suspend;	/* log suspend completion */
 	uint8_t		zl_suspending;	/* log is currently suspending */
+	uint8_t		zl_suspended;	/* a suspend emptied the log */
 	uint8_t		zl_keep_first;	/* keep first log block in destroy */
 	uint8_t		zl_replay;	/* replaying records while set */
 	uint8_t		zl_stop_sync;	/* for debugging */
